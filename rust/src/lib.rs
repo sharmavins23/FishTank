@@ -1,6 +1,8 @@
-// Library entrypoint.
+//! Library entrypoint.
 
 use godot::prelude::{ExtensionLibrary, gdextension};
+
+mod scene;
 
 // ===== Definitions ===========================================================
 
