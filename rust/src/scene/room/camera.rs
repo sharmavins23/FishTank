@@ -30,7 +30,8 @@ impl ICamera3D for Camera {
     ///
     fn ready(&mut self) {
         // Position the camera backwards.
-        self.base_mut().set_position(Vector3::new(0.0, 24.0, 0.001));
+        self.base_mut()
+            .set_position(Vector3::new(0.0, 24.0, f32::EPSILON));
         // Face the camera towards the origin.
         self.base_mut().look_at(Vector3::ZERO);
     }
