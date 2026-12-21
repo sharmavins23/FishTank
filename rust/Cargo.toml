@@ -1,0 +1,31 @@
+# Rust project-level configurations.
+
+[dependencies]
+godot = "0.5.6"
+
+[package]
+name = "rust"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]  # Compile this crate to a C-compatible dynamic library.
+
+[lints.clippy]
+nursery = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+# Configurations for Clippy (linting).
+arithmetic_side_effects = "deny"     # Disallows arithmetic that may overflow/panic.
+as_conversions = "deny"              # Disallows `as` casts.
+exit = "deny"                        # Disallows std::process::exit.
+expect_used = "deny"                 # Disallows `.expect()`.
+indexing_slicing = "deny"            # Disallows `v[i]` indexing.
+redundant_pub_crate = "allow"        # Allow explicit `pub(crate)` when redundant.
+panic = "deny"                       # Disallows the `panic!` macro.
+panic_in_result_fn = "deny"          # Disallows `panic!` inside Result-returning functions.
+string_slice = "deny"                # Disallows byte-indexing strings.
+todo = "deny"                        # Disallows `todo!()`.
+unchecked_time_subtraction = "deny"  # Disallows subtracting time values.
+unimplemented = "deny"               # Disallows `unimplemented!()`.
+unreachable = "deny"                 # Disallows `unreachable!()`.
+unwrap_used = "deny"                 # Disallows `.unwrap()`.

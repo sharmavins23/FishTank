@@ -1,3 +1,8 @@
+# Build files
+godot/.godot
+godot/android
+rust/target
+
 # Documentation/scratchwork
 scratch
 
