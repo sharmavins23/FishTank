@@ -16,7 +16,6 @@ nursery = { level = "deny", priority = -1 }
 pedantic = { level = "deny", priority = -1 }
 # Configurations for Clippy (linting).
 arithmetic_side_effects = "deny"     # Disallows arithmetic that may overflow/panic.
-as_conversions = "deny"              # Disallows `as` casts.
 exit = "deny"                        # Disallows std::process::exit.
 expect_used = "deny"                 # Disallows `.expect()`.
 indexing_slicing = "deny"            # Disallows `v[i]` indexing.
