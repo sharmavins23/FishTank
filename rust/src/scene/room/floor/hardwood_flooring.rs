@@ -14,7 +14,7 @@ use godot::{
 
 /// Field definition of [`HardwoodFlooring`].
 #[derive(GodotClass)]
-#[class(base = MeshInstance3D)]
+#[class(base = MeshInstance3D, tool)]
 pub struct HardwoodFlooring {
     #[base]
     base: Base<MeshInstance3D>,

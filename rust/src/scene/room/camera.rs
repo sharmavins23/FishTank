@@ -10,7 +10,7 @@ use godot::{
 
 /// Field definition of [`Camera`].
 #[derive(GodotClass)]
-#[class(base = Camera3D)]
+#[class(base = Camera3D, tool)]
 pub struct Camera {
     #[base]
     base: Base<Camera3D>,
