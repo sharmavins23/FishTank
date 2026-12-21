@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cajdu1djfudpv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rxg2q"]
+albedo_color = Color(0.45, 0.3, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_glv2v"]
+material = SubResource("StandardMaterial3D_rxg2q")
+size = Vector3(8, 0.1, 8)
+
+[node name="SceneRoot" type="Node3D" unique_id=1605373433]
+
+[node name="FishTank" type="Node3D" parent="." unique_id=1624962278]
+
+[node name="Room" type="Node3D" parent="." unique_id=317777176]
+
+[node name="Floor" type="Node3D" parent="Room" unique_id=1750099639]
+
+[node name="HardwoodFlooring" type="HardwoodFlooring" parent="Room/Floor" unique_id=1352068313]
+mesh = SubResource("BoxMesh_glv2v")
+
+[node name="Camera" type="Camera" parent="." unique_id=1751600665]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 15, 15)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=72216444]
+transform = Transform3D(1, 0, 0, 0, 0.7068811, 0.7073324, 0, -0.7073324, 0.7068811, 0, 9.597923, 7.8663816)
