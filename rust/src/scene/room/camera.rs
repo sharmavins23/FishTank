@@ -1,3 +1,5 @@
+// * Definition of the scene's camera.
+
 use godot::{
     classes::{Camera3D, ICamera3D},
     obj::{Base, WithBaseField},

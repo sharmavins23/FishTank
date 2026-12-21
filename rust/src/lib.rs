@@ -1,4 +1,4 @@
-//! Library entrypoint.
+// * Library entrypoint.
 
 use godot::prelude::{ExtensionLibrary, gdextension};
 
