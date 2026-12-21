@@ -1,4 +1,14 @@
-# Fishtank
+# FishTank
+
+FishTank is a project creating a small (ideally, life-like?) aquarium in a room,
+and rendering it within the Godot engine, without the use of any pre-existing
+textures or meshes. It is built upon `godot-rust`, which allows for Rust
+scripting (instead of `GDScript`).
+
+All materials are created via use of shaders; All meshes are created through
+Rust scripting. This approach leads to a fairly liberal use of constants;
+Wherever required, I've opted to use encode things as 'inches' (or unitless
+measures).
 
 # License TL;DR
 
