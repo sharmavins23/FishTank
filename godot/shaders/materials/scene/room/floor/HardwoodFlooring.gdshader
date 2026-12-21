@@ -10,9 +10,9 @@ shader_type spatial;
 // ----- Plank Coloration ------------------------------------------------------
 
 // Base color of a wooden plank.
-const vec3 PLANK_COLOR_BASE = vec3(0.55, 0.35, 0.18);
+const vec3 PLANK_COLOR_BASE = vec3(0.059, 0.027, 0.012);
 // Maximum random color difference for a wooden plank.
-const float PLANK_COLOR_VARIANCE = 0.2;
+const float PLANK_COLOR_VARIANCE = 0.4;
 
 // ----- Plank Physical Dimensions ---------------------------------------------
 
@@ -38,7 +38,8 @@ void fragment() {
 
     // Compute a tint based on the tile's position.
     float tint = hash2I1O(vec2(column, row));
-    ALBEDO = PLANK_COLOR_BASE * mix(1.0 - PLANK_COLOR_VARIANCE, 1.0 + PLANK_COLOR_VARIANCE, tint);
+    float tintVariance = mix(1.0 - PLANK_COLOR_VARIANCE, 1.0 + PLANK_COLOR_VARIANCE, tint);
+    ALBEDO = PLANK_COLOR_BASE * tintVariance;
 }
 
 /**
