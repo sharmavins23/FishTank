@@ -33,8 +33,9 @@ varying vec3 worldPosition;
  */
 void fragment() {
     // Determine what tile we're in.
-    float row = floor(worldPosition.z / PLANK_DIMENSION_WIDTH);
-    float column = floor(worldPosition.x / PLANK_DIMENSION_LENGTH);
+    float column = floor(worldPosition.x / PLANK_DIMENSION_WIDTH);
+    float columnStagger = hash1I1O(column) * PLANK_DIMENSION_LENGTH;
+    float row = floor((worldPosition.z + columnStagger) / PLANK_DIMENSION_LENGTH);
 
     // Compute a tint based on the tile's position.
     float tint = hash2I1O(vec2(column, row));
