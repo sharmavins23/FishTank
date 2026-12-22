@@ -1,5 +1,5 @@
 /**
- * * Definitions of performant hash functions that do not use `sin()`.
+ * Definitions of performant hash functions that do not use `sin()`.
  *
  * Original sources/credit:
  *  - https://www.shadertoy.com/view/4djSRW
