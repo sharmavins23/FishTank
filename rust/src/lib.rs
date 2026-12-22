@@ -2,6 +2,7 @@
 
 use godot::prelude::{ExtensionLibrary, gdextension};
 
+mod constants;
 mod scene;
 
 // ===== Definitions ===========================================================

@@ -2,13 +2,34 @@
 
 [ext_resource type="Shader" uid="uid://dvtdvkydckrt3" path="res://shaders/materials/scene/room/floor/HardwoodFlooring.gdshader" id="1_glv2v"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_glv2v"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glv2v"]
+albedo_color = Color(0.81960785, 0.8, 0.7529412, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uu6xs"]
+material = SubResource("StandardMaterial3D_glv2v")
+size = Vector3(180, 96, 8.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r0du0"]
 render_priority = 0
 shader = ExtResource("1_glv2v")
 
-[sub_resource type="BoxMesh" id="BoxMesh_uu6xs"]
-material = SubResource("ShaderMaterial_glv2v")
+[sub_resource type="BoxMesh" id="BoxMesh_cm0pq"]
+material = SubResource("ShaderMaterial_r0du0")
 size = Vector3(180, 1.5, 180)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uu6xs"]
+albedo_color = Color(0.81960785, 0.8, 0.7529412, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r0du0"]
+material = SubResource("StandardMaterial3D_uu6xs")
+size = Vector3(180, 96, 8.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cm0pq"]
+albedo_color = Color(0.81960785, 0.8, 0.7529412, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fos0i"]
+material = SubResource("StandardMaterial3D_cm0pq")
+size = Vector3(180, 96, 8.5)
 
 [node name="SceneRoot" type="Node3D" unique_id=1605373433]
 
@@ -16,10 +37,28 @@ size = Vector3(180, 1.5, 180)
 
 [node name="Room" type="Node3D" parent="." unique_id=317777176]
 
+[node name="EastWall" type="Node3D" parent="Room" unique_id=1077530328]
+
+[node name="EastDrywall" type="EastDrywall" parent="Room/EastWall" unique_id=1546699930]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 94.25, 48.75, 0)
+mesh = SubResource("BoxMesh_uu6xs")
+
 [node name="Floor" type="Node3D" parent="Room" unique_id=1750099639]
 
 [node name="HardwoodFlooring" type="HardwoodFlooring" parent="Room/Floor" unique_id=1352068313]
-mesh = SubResource("BoxMesh_uu6xs")
+mesh = SubResource("BoxMesh_cm0pq")
+
+[node name="NorthWall" type="Node3D" parent="Room" unique_id=2045020008]
+
+[node name="NorthDrywall" type="NorthDrywall" parent="Room/NorthWall" unique_id=1672923902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 48.75, -94.25)
+mesh = SubResource("BoxMesh_r0du0")
+
+[node name="WestWall" type="Node3D" parent="Room" unique_id=1407396464]
+
+[node name="WestDrywall" type="WestDrywall" parent="Room/WestWall" unique_id=1443548390]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -94.25, 48.75, 0)
+mesh = SubResource("BoxMesh_fos0i")
 
 [node name="Camera" type="Camera" parent="." unique_id=1751600665]
 transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, 0, 60, 60)
