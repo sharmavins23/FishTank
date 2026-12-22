@@ -17,18 +17,18 @@ shader = ExtResource("1_glv2v")
 material = SubResource("ShaderMaterial_r0du0")
 size = Vector3(180, 1.5, 180)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uu6xs"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fos0i"]
 albedo_color = Color(0.81960785, 0.8, 0.7529412, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_r0du0"]
-material = SubResource("StandardMaterial3D_uu6xs")
+[sub_resource type="BoxMesh" id="BoxMesh_3dxm6"]
+material = SubResource("StandardMaterial3D_fos0i")
 size = Vector3(180, 96, 8.5)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cm0pq"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lgr22"]
 albedo_color = Color(0.81960785, 0.8, 0.7529412, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_fos0i"]
-material = SubResource("StandardMaterial3D_cm0pq")
+[sub_resource type="BoxMesh" id="BoxMesh_trn2v"]
+material = SubResource("StandardMaterial3D_lgr22")
 size = Vector3(180, 96, 8.5)
 
 [node name="SceneRoot" type="Node3D" unique_id=1605373433]
@@ -52,13 +52,13 @@ mesh = SubResource("BoxMesh_cm0pq")
 
 [node name="NorthDrywall" type="NorthDrywall" parent="Room/NorthWall" unique_id=1672923902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 48.75, -94.25)
-mesh = SubResource("BoxMesh_r0du0")
+mesh = SubResource("BoxMesh_3dxm6")
 
 [node name="WestWall" type="Node3D" parent="Room" unique_id=1407396464]
 
 [node name="WestDrywall" type="WestDrywall" parent="Room/WestWall" unique_id=1443548390]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -94.25, 48.75, 0)
-mesh = SubResource("BoxMesh_fos0i")
+mesh = SubResource("BoxMesh_trn2v")
 
 [node name="Camera" type="Camera" parent="." unique_id=1751600665]
 transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, 0, 60, 60)
