@@ -45,9 +45,9 @@ func process_cargo_build_outputs(
 	Parameters
 	----------
 	process_exit_code : int
-	Exit code returned by `cargo build`.
+		Exit code returned by `cargo build`.
 	process_output_buffer : Array
-	Captured standard output and errors from `cargo build`.
+		Captured standard output and errors from `cargo build`.
 	"""
 
 	# If the `cargo build` process is not running, skip.
@@ -117,7 +117,7 @@ func resolve_cargo_executable_filepath() -> String:
 	Returns
 	-------
 	String
-	Filepath of the Cargo executable, or `cargo` if none was found.
+		Filepath of the Cargo executable, or `cargo` if none was found.
 	"""
 
 	# Determine the (platform-aware) name of the executable to search for.
@@ -157,7 +157,7 @@ func resolve_compiled_library_artifact_filepath() -> String:
 	Returns
 	-------
 	String
-	Filepath to the Rust library artifact, or `` if none was found.
+		Filepath to the Rust library artifact, or `` if none was found.
 	"""
 
 	# Load the GDExtension configuration file in order to read its DLL mapping.
@@ -217,6 +217,50 @@ func run_cargo_build() -> void:
 # ===== Driver Code ============================================================
 
 
+func _build() -> bool:
+	"""
+	Interface function called by Godot when building the game's scene.
+
+	Returns
+	-------
+	bool
+		Whether or not the build succeeded.
+	"""
+
+	# Let any in-progress builds finish.
+	if background_cargo_build_process != null:
+		background_cargo_build_process.wait_to_finish()
+		background_cargo_build_process = null
+
+	# Execute `cargo build`
+	var process_output_buffer: Array = []
+	var process_exit_code: int = OS.execute(
+		cargo_executable_filepath,
+		[
+			"build",
+			"--manifest-path", cargo_manifest_filepath
+		],
+		process_output_buffer,
+		true # Read `stderr`.
+	)
+
+	# If `cargo build` failed, report `stderr` to Godot's error log.
+	if process_exit_code != OK:
+		push_error(
+			"Cargo build failed!\n" +
+			"".join(PackedStringArray(process_output_buffer))
+		)
+		return false
+
+	# If the library artifact changed, reload the extension.
+	if FileAccess.get_modified_time(compiled_library_artifact_filepath) != library_last_modified_time:
+		if GDExtensionManager.reload_extension(GDEXTENSION_FILEPATH) != OK:
+			push_error("Failed to reload the GDExtension library!")
+			return false
+
+	return true
+
+
 func _enter_tree() -> void:
 	"""
 	Interface function called by Godot when the editor starts.
@@ -237,7 +281,7 @@ func _notification(what: int) -> void:
 	Parameters
 	----------
 	what : int
-	Notification identifier emitted by the Godot game engine.
+		Notification identifier emitted by the Godot game engine.
 	"""
 
 	# Rebuild the extension only on `APPLICATION_FOCUS_IN` events.
