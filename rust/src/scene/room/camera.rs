@@ -6,6 +6,13 @@ use godot::{
     prelude::{GodotClass, Vector3, godot_api},
 };
 
+// ===== Constants =============================================================
+
+// Position of the camera in space.
+const CAMERA_POSITION: Vector3 = Vector3::new(0.0, 6.0 * 12.0, 0.0);
+// Position (offset from `CAMERA_POSITION`) the camera is looking towards.
+const CAMERA_TARGET_OFFSET: Vector3 = Vector3::new(0.0, -1.0, -2.5);
+
 // ===== Definitions ===========================================================
 
 /// Field definition of [`Camera`].
@@ -30,8 +37,9 @@ impl ICamera3D for Camera {
     ///
     fn ready(&mut self) {
         // Position the camera backwards.
-        self.base_mut().set_position(Vector3::new(0.0, 60.0, 60.0));
+        self.base_mut().set_position(CAMERA_POSITION);
         // Face the camera towards the origin.
-        self.base_mut().look_at(Vector3::ZERO);
+        self.base_mut()
+            .look_at(CAMERA_POSITION + CAMERA_TARGET_OFFSET);
     }
 }
